@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghana OS</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+
+body{
+  background: radial-gradient(circle at top left,#2a1b4d,#020617);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* GRID */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  z-index:-1;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 8%;
+  backdrop-filter:blur(10px);
+}
+nav h2{color:#a855f7;}
+nav a{margin-left:20px;color:#aaa;text-decoration:none;}
+nav a:hover{color:white;}
+
+/* HERO */
+.hero{padding:100px 8%;}
+.hero h1{
+  font-size:60px;
+  background:linear-gradient(90deg,#a855f7,#ec4899);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{color:#aaa;margin:10px 0;}
+
+.btn{
+  padding:12px 25px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  margin-right:10px;
+}
+.primary{background:linear-gradient(90deg,#06b6d4,#a855f7);}
+.secondary{
+  border:1px solid #555;
+  background:transparent;
+  color:white;
+}
+
+/* GLASS */
+.glass{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 20px rgba(168,85,247,0.2);
+}
+
+/* SECTION */
+section{padding:80px 8%;}
+.title{font-size:30px;color:#a855f7;margin-bottom:20px;}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:20px;
+}
+/* SKILLS BUTTONS (THEME MATCH) */
+.skills-buttons{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+/* BASE STYLE */
+.skill-btn{
+  padding:8px 18px;
+  border-radius:25px;
+  font-size:13px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* BLUE GLOW */
+.glow-blue{
+  color:#06b6d4;
+  border-color:#06b6d4;
+  box-shadow:0 0 10px rgba(6,182,212,0.4);
+}
+
+/* PURPLE GLOW */
+.glow-purple{
+  color:#a855f7;
+  border-color:#a855f7;
+  box-shadow:0 0 10px rgba(168,85,247,0.4);
+}
+
+/* PINK GLOW */
+.glow-pink{
+  color:#ec4899;
+  border-color:#ec4899;
+  box-shadow:0 0 10px rgba(236,72,153,0.4);
+}
+
+/* HOVER EFFECT */
+.skill-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px white;
+}
+
+/* PROJECTS */
+.projects{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.card{
+  flex:1 1 250px;
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px #a855f7;
+}
+
+/* TIMELINE */
+.timeline{
+  border-left:2px solid #a855f7;
+  padding-left:20px;
+}
+.event{
+  margin-bottom:30px;
+  position:relative;
+}
+.event::before{
+  content:"";
+  position:absolute;
+  left:-11px;
+  top:5px;
+  width:15px;
+  height:15px;
+  background:#a855f7;
+  border-radius:50%;
+}
+/* CONTACT SECTION */
+.contact-section{
+  padding:80px 8%;
+}
+
+.main-title{
+  font-size:40px;
+  background:linear-gradient(90deg,#a855f7,#ec4899);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  color:#aaa;
+  margin-bottom:30px;
+}
+
+/* LAYOUT */
+.contact-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+/* FORM */
+.contact-form{
+  flex:1;
+  padding:30px;
+  border-radius:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  margin:10px 0 20px;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background:#0a0f1f;
+  color:white;
+}
+
+.contact-form label{
+  font-size:12px;
+  color:#aaa;
+}
+
+.terminal{
+  color:#06b6d4;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.send-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#06b6d4,#a855f7,#ec4899);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.send-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #a855f7;
+}
+/* BUTTON CONTAINER */
+.skills-buttons{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+/* BASE BUTTON */
+.skill-btn{
+  padding:8px 18px;
+  border-radius:25px;
+  font-size:13px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* COLORS */
+.glow-blue{
+  color:#06b6d4;
+  border-color:#06b6d4;
+  box-shadow:0 0 10px rgba(6,182,212,0.4);
+}
+
+.glow-purple{
+  color:#a855f7;
+  border-color:#a855f7;
+  box-shadow:0 0 10px rgba(168,85,247,0.4);
+}
+
+.glow-pink{
+  color:#ec4899;
+  border-color:#ec4899;
+  box-shadow:0 0 10px rgba(236,72,153,0.4);
+}
+
+/* HOVER */
+.skill-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px white;
+}
+
+/* ACTIVE CLICK */
+.skill-btn.active{
+  background:linear-gradient(90deg,#06b6d4,#a855f7,#ec4899);
+  color:white;
+  border:none;
+  box-shadow:0 0 20px #a855f7;
+}
+/* RIGHT SIDE */
+.contact-info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.info-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+  border-radius:15px;
+}
+
+.info-card span{
+  font-size:20px;
+}
+
+.label{
+  font-size:12px;
+  color:#888;
+}
+/* ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h2>MEGHANA.OS</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero fade">
+  <h1>Meghana Pappala</h1>
+  <p>AI & ML Engineer • Full Stack Developer</p>
+  <button class="btn primary">Explore</button>
+  <button class="btn secondary">Projects</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+  <h2 class="title">About the Operator</h2>
+  <div class="about-grid">
+    <div class="glass">
+      <p>
+        I’m Meghana, a 3rd-year B.Tech AI & ML student passionate about building intelligent systems 
+        using Machine Learning, NLP, and full-stack development to solve real-world problems.
+      </p>
+    </div>
+    <div class="glass">CGPA<br><h2>8.67</h2></div>
+    <div class="glass">Focus<br><h2>AI / ML</h2></div>
+  </div>
+</section>
+<section id="skills" class="fade">
+
+  <section id="skills" class="fade">
+
+  <h1 class="main-title">Core Skills</h1>
+  <p class="subtitle">Technologies I use to build intelligent systems</p>
+
+  <!-- SKILL CARDS -->
+  
+
+  <!-- SKILL TAGS -->
+  <div class="skills-buttons">
+    <span class="skill-btn glow-blue">Python</span>
+    <span class="skill-btn glow-purple">Java</span>
+    <span class="skill-btn glow-blue">JavaScript</span>
+    <span class="skill-btn glow-pink">C</span>
+    <span class="skill-btn glow-blue">SQL</span>
+    <span class="skill-btn glow-purple">HTML</span>
+    <span class="skill-btn glow-blue">CSS</span>
+  </div>
+
+</section>
+<!-- PROJECTS -->
+<section id="projects" class="fade">
+  <h2 class="title">Project Modules</h2>
+  <div class="projects">
+
+    <div class="glass card">
+      <h3>Skill Lens</h3>
+      <p>
+        An AI-powered candidate analysis system using NLP and machine learning 
+        to evaluate resumes and match candidates with job roles efficiently, 
+        reducing manual screening time.
+      </p>
+    </div>
+
+    <div class="glass card">
+      <h3>Raithu Suraksha</h3>
+      <p>
+        An IoT-based smart agriculture platform that monitors soil, weather, 
+        and crop conditions to provide real-time insights, helping farmers 
+        improve productivity and decision-making.
+      </p>
+    </div>
+
+    <div class="glass card">
+      <h3>Gesture Mouse</h3>
+      <p>
+        A computer vision-based system using OpenCV and MediaPipe that allows 
+        users to control the cursor through hand gestures, eliminating the 
+        need for traditional input devices.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="fade">
+  <h2 class="title">Achievements Timeline</h2>
+  <div class="timeline">
+    <div class="event glass">₹20,000 Rural Innovation Prize</div>
+    <div class="event glass">Smart India Hackathon Finalist</div>
+    <div class="event glass">AI Intern Experience</div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+
+  <h2 class="title">// 07 · CONNECT_INTERFACE</h2>
+  <h1 class="main-title">Establish Connection</h1>
+  <p class="subtitle">
+    Open a channel — I’m always up for collaborations, research, and opportunities.
+  </p>
+
+  <div class="contact-container">
+
+    <!-- LEFT FORM -->
+    <div class="contact-form glass">
+
+      <p class="terminal">$ ./connect --secure</p>
+
+      <label>> identity.name</label>
+      <input type="text" placeholder="Enter identity.name">
+
+      <label>> identity.email</label>
+      <input type="email" placeholder="Enter identity.email">
+
+      <label>> payload.message</label>
+      <textarea placeholder="Type your message..."></textarea>
+
+      <button class="send-btn">Transmit ✈</button>
+
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="contact-info">
+
+      <div class="info-card glass">
+        <span>📧</span>
+        <div>
+          <p class="label">EMAIL</p>
+          <p>pappalameghana14@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="info-card glass">
+        <span>📞</span>
+        <div>
+          <p class="label">PHONE</p>
+          <p>+91 93929 60823</p>
+        </div>
+      </div>
+
+      <div class="info-card glass">
+        <span>📍</span>
+        <div>
+          <p class="label">LOCATION</p>
+          <p>Parvathipuram, Andhra Pradesh</p>
+        </div>
+      </div>
+
+      <div class="info-card glass">
+        <span>💻</span>
+        <div>
+          <p class="label">GITHUB</p>
+          <p>github.com/meghanapappala</p>
+        </div>
+      </div>
+
+      <div class="info-card glass">
+        <span>🔗</span>
+        <div>
+          <p class="label">LINKEDIN</p>
+          <p>linkedin.com/in/meghana-pappala</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<script>
+const els=document.querySelectorAll(".fade");
+function reveal(){
+  els.forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-100){
+      el.classList.add("show");
+    }
+  });
+}
+window.addEventListener("scroll",reveal);
+reveal();
+</script>
+
+</body>
+</html>
